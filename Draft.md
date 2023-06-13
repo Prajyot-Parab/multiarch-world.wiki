@@ -11,11 +11,11 @@ The following are the prerequisites for this tutorial:
 
 - Docker engine 19.03 or newer.
 - Linux kernel >= 4.8
-- 
 - Valid login credentials are required to access your image registry. In this tutorial we refer to `Quay.io`.
+- Enable Docker BuildKit (`export DOCKER_BUILDKIT=1`)
 
 ### Install QEMU static binaries
-QEMU static binaries can be used with Docker's Buildx integration to enable emulation support for building multi-architecture Docker images. Buildx can use these binaries during the build process to emulate the target architectures, allowing for the creation of multi-platform Docker images.
+QEMU static binaries can be used with Docker's Buildx integration to enable emulation support for building multi-architecture Docker images. Buildx can use these binaries during the build process to emulate the target architectures, allowing for the creation of multi-platform Docker images. For more details, refer to [building-multi-platform-images](https://github.com/docker/buildx#building-multi-platform-images)
 ```
 docker run --rm --privileged tonistiigi/binfmt:latest --install all
 ```
