@@ -31,8 +31,6 @@ docker buildx create --use --name=multiarch
 docker buildx inspect --bootstrap
 ```
 
-
-
 ## Using the QEMU emulation support in the kernel
 QEMU emulation support via Buildx enables the building and running of Docker images for different architectures on a local machine that doesn't natively support those architectures. By integrating with QEMU, Buildx can emulate the target architecture during the build process. This allows for the creation of multi-architecture Docker images, which can be tested locally using QEMU's emulation capabilities.
 
@@ -64,4 +62,59 @@ CMD ["/app/multiarch-world"]
 This command instructs buildx to build a Docker image for multiple platforms, including AMD64, ARM64, and PPC64LE. Once built, the image will be pushed to the specified container image registry with the specified tag.
 ```
 docker buildx build --platform linux/amd64,linux/arm64,linux/ppc64le --push -t quay.io/multiarch/multiarch-world .
+```
+
+## Using a stage in Dockerfile to cross-compile to different architectures
+Buildx supports cross-compilation, allowing you to build Docker images for different target architectures from a single build command.
+
+#### Preparing Dockerfile
+In order to add cross-compilation to our Dockerfile, we will use [multi-stage builds](https://docs.docker.com/develop/develop-images/multistage-build/). The most common pattern to use in multi-stage builds is to define a build stage(s) where we prepare our build artifacts and a runtime stage that we export as a final image. We will use the same method here with an extra condition that we want our build stage to always run binaries for our native architecture and our runtime stage to contain binaries for the target architecture.
+
+- Update build stage instruction to use `FROM --platform=${BUILDPLATFORM} golang:latest AS build`, the `BUILDPLATFORM` will always match to the native platform building the image.
+- Update the instructions to build the application binary, leverage Go cross-compilation capabilities. `TARGETOS` and `TARGETARCH` are derived from `TARGETPLATFORM` which is set through the `--platform` flag of docker buildx command.
+```
+ARG TARGETOS
+ARG TARGETARCH
+# Build the Go application
+RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -o multiarch-world .
+```
+- Add runtime stage instruction that we will export as a result of our build.
+```
+# Final stage to create a lightweight production image
+FROM gcr.io/distroless/static:nonroot
+# Copy the binary from the build stage into the final image
+COPY --from=build /app/multiarch-world /multiarch-world
+# Set the command to run the executable
+CMD ["/multiarch-world"]
+```
+
+#### Dockerfile
+```
+# Dockerfile
+
+# Use the official golang base image
+FROM --platform=${BUILDPLATFORM} golang:latest AS build
+
+# Set the working directory inside the container
+WORKDIR /app
+
+# Copy the Go Modules manifests
+COPY go.mod go.mod
+COPY go.sum go.sum
+
+# Copy the source code into the container
+COPY main.go main.go
+
+ARG TARGETOS
+ARG TARGETARCH
+# Build the Go application
+RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -o multiarch-world .
+
+# Final stage to create a lightweight production image
+FROM gcr.io/distroless/static:nonroot
+# Copy the binary from the build stage into the final image
+COPY --from=build /app/multiarch-world /multiarch-world
+
+# Set the command to run the executable
+CMD ["/multiarch-world"]
 ```
