@@ -118,3 +118,9 @@ COPY --from=build /app/multiarch-world /multiarch-world
 # Set the command to run the executable
 CMD ["/multiarch-world"]
 ```
+
+#### Build multi-arch image
+This command instructs buildx to build a Docker image for multiple platforms, including AMD64, ARM64, and PPC64LE. Once built, the image will be pushed to the specified container image registry with the specified tag.
+```
+docker buildx build --platform linux/amd64,linux/arm64,linux/ppc64le --push -t quay.io/multiarch/multiarch-world .
+```
