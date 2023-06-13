@@ -1,36 +1,67 @@
-Welcome to the multiarch-world wiki!
+# Building multi-arch image with buildx
 
-## Building multi-arch image the manifest way using Docker or Podman
+### Introduction to Buildx
+Buildx is a Docker CLI (Command-Line Interface) plugin that enhances the capabilities of the Docker build command. It is designed to facilitate the building of Docker images for multiple platforms and architectures, making it easier to create and distribute applications that can run on different hardware environments.
 
-**Set Registry and Image names**
-```
-REGISTRY_NAME=docker.io/pipeline
-IMAGE_NAME=multiarch-world
-```
+Buildx introduces features like parallel building, caching, and output customization, which enhance the efficiency and flexibility of the build process. It also integrates with QEMU emulation to enable building and testing of multi-architecture images on a local machine that doesn't natively support those architectures. For more details, refer to [building-with-buildx](https://github.com/docker/buildx#building-with-buildx)
 
-**Build and Push your docker image for `amd64`**
-```
-ARCH=amd64
-docker build -t ${REGISTRY_NAME}/${IMAGE_NAME}-${ARCH} --build-arg ARCH=${ARCH} .
-docker push ${REGISTRY_NAME}/${IMAGE_NAME}-${ARCH}
-```
+### Prerequisites
 
-**Build and Push your docker image for `arm64`**
+The following are the prerequisites for this tutorial:
+
+- Docker engine 19.03 or newer.
+- Linux kernel >= 4.8
+- 
+- Valid login credentials are required to access your image registry. In this tutorial we refer to `Quay.io`.
+
+### Install QEMU static binaries
+QEMU static binaries can be used with Docker's Buildx integration to enable emulation support for building multi-architecture Docker images. Buildx can use these binaries during the build process to emulate the target architectures, allowing for the creation of multi-platform Docker images.
 ```
-ARCH=arm64
-docker build -t ${REGISTRY_NAME}/${IMAGE_NAME}-${ARCH} --build-arg ARCH=${ARCH} .
-docker push ${REGISTRY_NAME}/${IMAGE_NAME}-${ARCH}
+docker run --rm --privileged tonistiigi/binfmt:latest --install all
 ```
 
-**Build and Push your docker image for `ppc64le`**
+### Create Buildx builder
+Create a new instance of isolated builder. For more details, refer to [working-with-builder-instances](https://github.com/docker/buildx#working-with-builder-instances)
 ```
-ARCH=ppc64le
-docker build -t ${REGISTRY_NAME}/${IMAGE_NAME}-${ARCH} --build-arg ARCH=${ARCH} .
-docker push ${REGISTRY_NAME}/${IMAGE_NAME}-${ARCH}
+docker buildx create --use --name=multiarch
 ```
 
-**Create and Push your multi-arch docker manifest**
+### Verify Buildx builder
 ```
-docker manifest create ${REGISTRY_NAME}/${IMAGE_NAME} \
-${REGISTRY_NAME}/${IMAGE_NAME}-amd64 ${REGISTRY_NAME}/${IMAGE_NAME}-arm64 ${REGISTRY_NAME}/${IMAGE_NAME}-ppc64le
+docker buildx inspect --bootstrap
+```
+
+
+
+## Using the QEMU emulation support in the kernel
+QEMU emulation support via Buildx enables the building and running of Docker images for different architectures on a local machine that doesn't natively support those architectures. By integrating with QEMU, Buildx can emulate the target architecture during the build process. This allows for the creation of multi-architecture Docker images, which can be tested locally using QEMU's emulation capabilities.
+
+#### Dockerfile
+```
+# Dockerfile
+
+# Use the official golang base image
+FROM golang:latest AS build
+
+# Set the working directory inside the container
+WORKDIR /app
+
+# Copy the Go Modules manifests
+COPY go.mod go.mod
+COPY go.sum go.sum
+
+# Copy the source code into the container
+COPY main.go main.go
+
+# Build the Go application
+RUN CGO_ENABLED=0 go build -o multiarch-world .
+
+# Set the command to run the executable
+CMD ["/app/multiarch-world"]
+```
+
+#### Build multi-arch image
+This command instructs buildx to build a Docker image for multiple platforms, including AMD64, ARM64, and PPC64LE. Once built, the image will be pushed to the specified container image registry with the specified tag.
+```
+docker buildx build --platform linux/amd64,linux/arm64,linux/ppc64le --push -t quay.io/multiarch/multiarch-world .
 ```
