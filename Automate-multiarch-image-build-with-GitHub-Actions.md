@@ -1,4 +1,4 @@
-## Automate multi-arch image build with GitHub Actions
+## Automate multiarch image build with GitHub Actions
 
 ### Set GitHub Actions Repository secrets and variables
 1. Set container image registry secrets
@@ -66,7 +66,7 @@ The GitHub Actions workflow is configured to trigger a run on each push commit i
 ---
 ![Run GitHub actions workflow](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-2.png)
 
-### Verify multi-arch container image
+### Verify multiarch container image
 #### `amd64` Platform
 ```
 % docker pull quay.io/pparab/multiarch                                                                                      
