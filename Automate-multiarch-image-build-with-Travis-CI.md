@@ -1,4 +1,4 @@
-## Automate multi-arch image build with Travis CI
+## Automate multiarch image build with Travis CI
 
 ### Add Travis Repository Environment Variables
 1. Add container image registry secrets
