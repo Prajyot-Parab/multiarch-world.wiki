@@ -8,3 +8,9 @@
 - Automate the multiarch image builds
   - [Automate multiarch image build with GitHub Actions](https://github.com/Prajyot-Parab/multiarch-world/wiki/Automate-multiarch-image-build-with-GitHub-Actions)
   - [Automate multiarch image build with Travis CI](https://github.com/Prajyot-Parab/multiarch-world/wiki/Automate-multiarch-image-build-with-Travis-CI)
+
+
+## References
+- https://www.docker.com/blog/faster-multi-platform-builds-dockerfile-cross-compilation-guide/
+- https://www.docker.com/blog/how-to-rapidly-build-multi-architecture-images-with-buildx/
+- https://community.ibm.com/community/user/powerdeveloper/blogs/siddhesh-ghadi/2023/02/08/build-multi-arch-images-on-github-actions-with-bui
