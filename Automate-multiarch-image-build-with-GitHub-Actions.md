@@ -101,7 +101,7 @@ Welcome to the Multi-Arch World
 
 #### `arm64` Platform
 ```
-% podman pull quay.io/pparab/multiarch
+% docker pull quay.io/pparab/multiarch
 Trying to pull quay.io/pparab/multiarch:latest...
 Getting image source signatures
 Copying blob sha256:1e3d9b7d145208fa8fa3ee1c9612d0adaac7255f1bbc9ddea7e461e0b317805c
@@ -120,11 +120,11 @@ Storing signatures
 74ebde7279b90e961430e029546ea193c3d103dc4518857fb838b314c0e2ad1b
 ```
 ```
-% podman inspect quay.io/pparab/multiarch |  grep Arch
+% docker inspect quay.io/pparab/multiarch |  grep Arch
           "Architecture": "arm64",
 ```
 ```
-% podman run -t quay.io/pparab/multiarch
+% docker run -t quay.io/pparab/multiarch
 Process started.
 Running on linux/arm64
 Process completed.
@@ -150,7 +150,6 @@ Digest: sha256:b7b477815dd7219aa216ed30595471029f06f82e98d59e87e5bcef89b3eb50d1
 Status: Downloaded newer image for quay.io/pparab/multiarch:latest
 ```
 ```
-quay.io/pparab/multiarch:latest
 # docker inspect quay.io/pparab/multiarch |  grep Arch
         "Architecture": "ppc64le",
 ```
