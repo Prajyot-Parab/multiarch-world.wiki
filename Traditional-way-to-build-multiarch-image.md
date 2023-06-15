@@ -31,16 +31,18 @@ RUN CGO_ENABLED=0 go build -o multiarch-app .
 CMD ["/app/multiarch-app"]
 ```
 
-### Build, Verify and Push multiarch container image
+### Build, Verify and Push specific platform container image
 #### Login to container image registry on all the target platforms to perform push operations
 ```
 docker login quay.io -u <REGISTRY_USERNAME> -p <REGISTRY_PASSWORD>
 ```
 
 #### `amd64` Platform
+#### Build image
 ```
 # docker build -t quay.io/pparab/multiarch:latest-amd64 .
 ```
+#### Verify image
 ```
 # docker inspect quay.io/pparab/multiarch:latest-amd64 |  grep Arch
           "Architecture": "amd64",
@@ -52,6 +54,7 @@ Running on linux/amd64
 Process completed.
 Welcome to the Multi-Arch World
 ```
+#### Push image
 ```
 # docker push quay.io/pparab/multiarch:latest-amd64
 The push refers to repository [quay.io/pparab/multiarch]
@@ -70,9 +73,11 @@ latest-amd64: digest: sha256:5a0d51900cc0724dee8a55271f879c493f9577e9702d05fe262
 ```
 
 #### `arm64` Platform
+#### Build image
 ```
 # docker build -t quay.io/pparab/multiarch:latest-arm64 .
 ```
+#### Verify image
 ```
 # docker inspect quay.io/pparab/multiarch:latest-arm64 |  grep Arch
           "Architecture": "arm64",
@@ -84,6 +89,7 @@ Running on linux/arm64
 Process completed.
 Welcome to the Multi-Arch World
 ```
+#### Push image
 ```
 # docker push quay.io/pparab/multiarch:latest-arm64
 The push refers to repository [quay.io/pparab/multiarch]
@@ -102,9 +108,11 @@ latest-arm64: digest: sha256:fda2f5aa4afe1645d25bc487a790e141e85158e5d58b2e18b65
 ```
 
 #### `ppc64le` Platform
+#### Build image
 ```
 # docker build -t quay.io/pparab/multiarch:latest-ppc64le .
 ```
+#### Verify image
 ```
 # docker inspect quay.io/pparab/multiarch:latest-ppc64le |  grep Arch
         "Architecture": "ppc64le",
@@ -116,6 +124,7 @@ Running on linux/ppc64le
 Process completed.
 Welcome to the Multi-Arch World
 ```
+#### Push image
 ```
 # docker push quay.io/pparab/multiarch:latest-ppc64le
 The push refers to repository [quay.io/pparab/multiarch]
@@ -131,4 +140,59 @@ c90391dcee86: Pushed
 61587a363581: Pushed 
 0023d86a8fb0: Pushed 
 latest-ppc64le: digest: sha256:8901a52a6e0321b5d9a8f0f21b6cbd2c59097ef0c9aec9b8fc939e130e5fc872 size: 2624
+```
+
+### Create, Verify and Push multiarch manifest
+#### Login to container image registry to perform push operations, we will perform these operations on `amd64` platform
+```
+docker login quay.io -u <REGISTRY_USERNAME> -p <REGISTRY_PASSWORD>
+```
+#### Create manifest
+```
+# docker manifest create --amend quay.io/pparab/multiarch:latest \
+quay.io/pparab/multiarch:latest-amd64 quay.io/pparab/multiarch:latest-arm64 quay.io/pparab/multiarch:latest-ppc64le
+Created manifest list quay.io/pparab/multiarch:latest
+```
+#### Verify manifest
+```
+# docker manifest inspect quay.io/pparab/multiarch:latest
+{
+   "schemaVersion": 2,
+   "mediaType": "application/vnd.docker.distribution.manifest.list.v2+json",
+   "manifests": [
+      {
+         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+         "size": 2625,
+         "digest": "sha256:f0bdba9fccb92d0c9171504f4e64d4dccbd2a43626246a464ca0c91f7a5976ed",
+         "platform": {
+            "architecture": "amd64",
+            "os": "linux"
+         }
+      },
+      {
+         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+         "size": 2623,
+         "digest": "sha256:fda2f5aa4afe1645d25bc487a790e141e85158e5d58b2e18b65b57467922faf7",
+         "platform": {
+            "architecture": "arm64",
+            "os": "linux",
+            "variant": "v8"
+         }
+      },
+      {
+         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+         "size": 2624,
+         "digest": "sha256:8901a52a6e0321b5d9a8f0f21b6cbd2c59097ef0c9aec9b8fc939e130e5fc872",
+         "platform": {
+            "architecture": "ppc64le",
+            "os": "linux"
+         }
+      }
+   ]
+}
+```
+#### Push manifest
+```
+# docker manifest push quay.io/pparab/multiarch:latest
+sha256:9151747d15064b8a03bdea6ad02424efb61cd44060a044a90d12cdc2fe1e8f44
 ```
