@@ -32,7 +32,7 @@ docker buildx inspect --bootstrap
 ```
 
 ## Different methods of building
-- [Using the QEMU emulation support in the kernel](https://github.com/Prajyot-Parab/multiarch-world/wiki/Draft#using-the-qemu-emulation-support-in-the-kernel)
+- [Using the QEMU emulation support in the kernel](https://github.com/Prajyot-Parab/multiarch-world/wiki/Building-multiarch-image-with-buildx#using-the-qemu-emulation-support-in-the-kernel)
 - [Using a stage in Dockerfile to cross-compile to different architectures](https://github.com/Prajyot-Parab/multiarch-world/wiki/Draft#using-a-stage-in-dockerfile-to-cross-compile-to-different-architectures)
 
 ## Using the QEMU emulation support in the kernel
