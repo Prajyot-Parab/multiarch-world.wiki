@@ -1,4 +1,4 @@
-# Building multi-arch image with buildx
+# Building multiarch image with buildx
 
 ### Introduction to Buildx
 Buildx is a Docker CLI (Command-Line Interface) plugin that enhances the capabilities of the Docker build command. It is designed to facilitate the building of Docker images for multiple platforms and architectures, making it easier to create and distribute applications that can run on different hardware environments.
@@ -62,7 +62,7 @@ RUN CGO_ENABLED=0 go build -o multiarch-world .
 CMD ["/app/multiarch-world"]
 ```
 
-#### Build multi-arch image
+#### Build multiarch image
 This command instructs buildx to build a Docker image for multiple platforms, including AMD64, ARM64, and PPC64LE. Once built, the image will be pushed to the specified container image registry with the specified tag.
 ```
 docker buildx build --platform linux/amd64,linux/arm64,linux/ppc64le --push -t quay.io/multiarch/multiarch-world .
@@ -123,7 +123,7 @@ COPY --from=build /app/multiarch-world /multiarch-world
 CMD ["/multiarch-world"]
 ```
 
-#### Build multi-arch image
+#### Build multiarch image
 This command instructs buildx to build a Docker image for multiple platforms, including AMD64, ARM64, and PPC64LE. Once built, the image will be pushed to the specified container image registry with the specified tag.
 ```
 docker buildx build --platform linux/amd64,linux/arm64,linux/ppc64le --push -t quay.io/multiarch/multiarch-world .
