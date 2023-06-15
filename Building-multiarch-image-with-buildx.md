@@ -74,7 +74,7 @@ Buildx supports cross-compilation, allowing you to build Docker images for diffe
 #### Preparing Dockerfile
 In order to add cross-compilation to our Dockerfile, we will use [multi-stage builds](https://docs.docker.com/develop/develop-images/multistage-build/). The most common pattern to use in multi-stage builds is to define a build stage(s) where we prepare our build artifacts and a runtime stage that we export as a final image. We will use the same method here with an extra condition that we want our build stage to always run binaries for our native architecture and our runtime stage to contain binaries for the target architecture.
 
-- Update build stage instruction to use `FROM --platform=${BUILDPLATFORM} golang:latest AS build`, the `BUILDPLATFORM` will always match to the native platform building the image.
+- Update build stage instruction to use `FROM --platform=${BUILDPLATFORM} golang:latest AS build`, the `BUILDPLATFORM` will always match to the native platform building the image. For more details, refer to [automatic-platform-args-in-the-global-scope](https://docs.docker.com/engine/reference/builder/?_gl=1*n5ufyg*_ga*ODgwODI0NjQxLjE2NjA5MzM2OTQ.*_ga_XJWPQMJYHQ*MTY4NjgxNDk3OS41Ni4xLjE2ODY4MTQ5ODEuNTguMC4w#automatic-platform-args-in-the-global-scope)
 - Update the instructions to build the application binary, leverage Go cross-compilation capabilities. `TARGETOS` and `TARGETARCH` are derived from `TARGETPLATFORM` which is set through the `--platform` flag of docker buildx command.
 ```
 ARG TARGETOS
