@@ -5,6 +5,7 @@
 The following are the prerequisites for this tutorial:
 
 - Docker engine 20.10 or newer.
+- Valid login credentials are required to access your image registry. In this tutorial we refer to Quay.io.
 
 #### Dockerfile
 ```
@@ -31,6 +32,11 @@ CMD ["/app/multiarch-app"]
 ```
 
 ### Build, Verify and Push multiarch container image
+#### Login to container image registry on all the target platforms to perform push operations
+```
+docker login quay.io -u <REGISTRY_USERNAME> -p <REGISTRY_PASSWORD>
+```
+
 #### `amd64` Platform
 ```
 # docker build -t quay.io/pparab/multiarch:latest-amd64 .
