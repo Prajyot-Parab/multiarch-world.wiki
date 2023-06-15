@@ -56,17 +56,21 @@ COPY go.sum go.sum
 COPY main.go main.go
 
 # Build the Go application
-RUN CGO_ENABLED=0 go build -o multiarch-world .
+RUN CGO_ENABLED=0 go build -o multiarch-app .
 
 # Set the command to run the executable
-CMD ["/app/multiarch-world"]
+CMD ["/app/multiarch-app"]
 ```
 
 #### Build multiarch image
-This command instructs buildx to build a Docker image for multiple platforms, including AMD64, ARM64, and PPC64LE. Once built, the image will be pushed to the specified container image registry with the specified tag.
+This command instructs buildx to build a Docker image for multiple platforms, including `AMD64`, `ARM64`, and `PPC64LE`. Once built, the image will be pushed to the specified container image registry with the specified tag.
 ```
-docker buildx build --platform linux/amd64,linux/arm64,linux/ppc64le --push -t quay.io/multiarch/multiarch-world .
+docker buildx build --platform linux/amd64,linux/arm64,linux/ppc64le --push -t quay.io/pparab/multiarch.
 ```
+
+#### Verify multiarch image
+
+![multiarch](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-2.png)
 
 ## Using a stage in Dockerfile to cross-compile to different architectures
 Buildx supports cross-compilation, allowing you to build Docker images for different target architectures from a single build command.
@@ -80,16 +84,16 @@ In order to add cross-compilation to our Dockerfile, we will use [multi-stage bu
 ARG TARGETOS
 ARG TARGETARCH
 # Build the Go application
-RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -o multiarch-world .
+RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -o multiarch-app .
 ```
 - Add runtime stage instruction that we will export as a result of our build.
 ```
 # Final stage to create a lightweight production image
 FROM gcr.io/distroless/static:nonroot
 # Copy the binary from the build stage into the final image
-COPY --from=build /app/multiarch-world /multiarch-world
+COPY --from=build /app/multiarch-app /multiarch-app
 # Set the command to run the executable
-CMD ["/multiarch-world"]
+CMD ["/multiarch-app"]
 ```
 
 #### Dockerfile
@@ -112,19 +116,23 @@ COPY main.go main.go
 ARG TARGETOS
 ARG TARGETARCH
 # Build the Go application
-RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -o multiarch-world .
+RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -o multiarch-app .
 
 # Final stage to create a lightweight production image
 FROM gcr.io/distroless/static:nonroot
 # Copy the binary from the build stage into the final image
-COPY --from=build /app/multiarch-world /multiarch-world
+COPY --from=build /app/multiarch-app /multiarch-app
 
 # Set the command to run the executable
-CMD ["/multiarch-world"]
+CMD ["/multiarch-app"]
 ```
 
 #### Build multiarch image
-This command instructs buildx to build a Docker image for multiple platforms, including AMD64, ARM64, and PPC64LE. Once built, the image will be pushed to the specified container image registry with the specified tag.
+This command instructs buildx to build a Docker image for multiple platforms, including `AMD64`, `ARM64`, and `PPC64LE`. Once built, the image will be pushed to the specified container image registry with the specified tag.
 ```
-docker buildx build --platform linux/amd64,linux/arm64,linux/ppc64le --push -t quay.io/multiarch/multiarch-world .
+docker buildx build --platform linux/amd64,linux/arm64,linux/ppc64le --push -t quay.io/pparab/multiarch .
 ```
+
+#### Verify multiarch image
+
+![multiarch](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-2.png)
