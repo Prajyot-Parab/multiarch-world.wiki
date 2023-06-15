@@ -1,7 +1,7 @@
 # Building multiarch image with buildx
 
 ### Introduction to Buildx
-Buildx is a Docker CLI (Command-Line Interface) plugin that enhances the capabilities of the Docker build command. It is designed to facilitate the building of Docker images for multiple platforms and architectures, making it easier to create and distribute applications that can run on different hardware environments.
+[Buildx](https://github.com/docker/buildx#buildx) is a Docker CLI (Command-Line Interface) plugin that enhances the capabilities of the Docker build command. It is designed to facilitate the building of Docker images for multiple platforms and architectures, making it easier to create and distribute applications that can run on different hardware environments.
 
 Buildx introduces features like parallel building, caching, and output customization, which enhance the efficiency and flexibility of the build process. It also integrates with QEMU emulation to enable building and testing of multi-architecture images on a local machine that doesn't natively support those architectures. For more details, refer to [building-with-buildx](https://github.com/docker/buildx#building-with-buildx)
 
