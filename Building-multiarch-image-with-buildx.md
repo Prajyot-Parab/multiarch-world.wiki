@@ -33,7 +33,7 @@ docker buildx inspect --bootstrap
 
 ## Different methods of building
 - [Using the QEMU emulation support in the kernel](https://github.com/Prajyot-Parab/multiarch-world/wiki/Building-multiarch-image-with-buildx#using-the-qemu-emulation-support-in-the-kernel)
-- [Using a stage in Dockerfile to cross-compile to different architectures](https://github.com/Prajyot-Parab/multiarch-world/wiki/Draft#using-a-stage-in-dockerfile-to-cross-compile-to-different-architectures)
+- [Using a stage in Dockerfile to cross-compile to different architectures](https://github.com/Prajyot-Parab/multiarch-world/wiki/Building-multiarch-image-with-buildx#using-a-stage-in-dockerfile-to-cross-compile-to-different-architectures)
 
 ## Using the QEMU emulation support in the kernel
 QEMU emulation support via Buildx enables the building and running of Docker images for different architectures on a local machine that doesn't natively support those architectures. By integrating with QEMU, Buildx can emulate the target architecture during the build process. This allows for the creation of multi-architecture Docker images, which can be tested locally using QEMU's emulation capabilities.
