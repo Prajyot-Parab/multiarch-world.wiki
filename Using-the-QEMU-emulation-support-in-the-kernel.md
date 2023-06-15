@@ -27,6 +27,11 @@ RUN CGO_ENABLED=0 go build -o multiarch-app .
 CMD ["/app/multiarch-app"]
 ```
 
+#### Login to container image registry to perform push operations
+```
+docker login quay.io -u <REGISTRY_USERNAME> -p <REGISTRY_PASSWORD>
+```
+
 #### Build multiarch image
 This command instructs buildx to build a Docker image for multiple platforms, including `AMD64`, `ARM64`, and `PPC64LE`. Once built, the image will be pushed to the specified container image registry with the specified tag.
 ```
