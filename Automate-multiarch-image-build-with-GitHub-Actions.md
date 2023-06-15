@@ -69,7 +69,7 @@ The GitHub Actions workflow is configured to trigger a run on each push commit i
 ### Verify multiarch container image
 #### `amd64` Platform
 ```
-% docker pull quay.io/pparab/multiarch                                                                                      
+# docker pull quay.io/pparab/multiarch                                                                                      
 Trying to pull quay.io/pparab/multiarch:latest...
 Getting image source signatures
 Copying blob sha256:1e3d9b7d145208fa8fa3ee1c9612d0adaac7255f1bbc9ddea7e461e0b317805c
@@ -88,11 +88,11 @@ Storing signatures
 9e353a3fa8b657a442d0bcb02732ef13ab7f932f07ea7ea4fb6ac406aa7c6456
 ```
 ```
-% docker inspect quay.io/pparab/multiarch |  grep Arch
+# docker inspect quay.io/pparab/multiarch |  grep Arch
           "Architecture": "amd64",
 ```
 ```
-% docker run -t quay.io/pparab/multiarch
+# docker run -t quay.io/pparab/multiarch
 Process started.
 Running on linux/amd64
 Process completed.
@@ -101,7 +101,7 @@ Welcome to the Multi-Arch World
 
 #### `arm64` Platform
 ```
-% docker pull quay.io/pparab/multiarch
+# docker pull quay.io/pparab/multiarch
 Trying to pull quay.io/pparab/multiarch:latest...
 Getting image source signatures
 Copying blob sha256:1e3d9b7d145208fa8fa3ee1c9612d0adaac7255f1bbc9ddea7e461e0b317805c
@@ -120,11 +120,11 @@ Storing signatures
 74ebde7279b90e961430e029546ea193c3d103dc4518857fb838b314c0e2ad1b
 ```
 ```
-% docker inspect quay.io/pparab/multiarch |  grep Arch
+# docker inspect quay.io/pparab/multiarch |  grep Arch
           "Architecture": "arm64",
 ```
 ```
-% docker run -t quay.io/pparab/multiarch
+# docker run -t quay.io/pparab/multiarch
 Process started.
 Running on linux/arm64
 Process completed.
