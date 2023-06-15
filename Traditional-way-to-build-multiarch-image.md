@@ -30,98 +30,99 @@ RUN CGO_ENABLED=0 go build -o multiarch-app .
 CMD ["/app/multiarch-app"]
 ```
 
-### Build multiarch container image
+### Build, Verify and Push multiarch container image
 #### `amd64` Platform
 ```
-% docker pull quay.io/pparab/multiarch                                                                                      
-Trying to pull quay.io/pparab/multiarch:latest...
-Getting image source signatures
-Copying blob sha256:1e3d9b7d145208fa8fa3ee1c9612d0adaac7255f1bbc9ddea7e461e0b317805c
-Copying blob sha256:a7ca0d9ba68fdce7e15bc0952d3e898e970548ca24d57698725836c039086639
-Copying blob sha256:fe5ca62666f04366c8e7f605aa82997d71320183e99962fa76b3209fdfbb8b58
-Copying blob sha256:b02a7525f878e61fc1ef8a7405a2cc17f866e8de222c1c98fd6681aff6e509db
-Copying blob sha256:fcb6f6d2c9986d9cd6a2ea3cc2936e5fc613e09f1af9042329011e43057f3265
-Copying blob sha256:e8c73c638ae9ec5ad70c49df7e484040d889cca6b4a9af056579c3d058ea93f0
-Copying blob sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f
-Copying blob sha256:7c881f9ab25e0d86562a123b5fb56aebf8aa0ddd7d48ef602faf8d1e7cf43d8c
-Copying blob sha256:5627a970d25e752d971a501ec7e35d0d6fdcd4a3ce9e958715a686853024794a
-Copying blob sha256:a9a15dd531ef80d83ab94795d3cccedd3b8b73315329372272f59ece18ff833d
-Copying config sha256:9e353a3fa8b657a442d0bcb02732ef13ab7f932f07ea7ea4fb6ac406aa7c6456
-Writing manifest to image destination
-Storing signatures
-9e353a3fa8b657a442d0bcb02732ef13ab7f932f07ea7ea4fb6ac406aa7c6456
+# docker build -t quay.io/pparab/multiarch:latest-amd64 .
 ```
 ```
-% docker inspect quay.io/pparab/multiarch |  grep Arch
+# docker inspect quay.io/pparab/multiarch:latest-amd64 |  grep Arch
           "Architecture": "amd64",
 ```
 ```
-% docker run -t quay.io/pparab/multiarch
+# docker run -t quay.io/pparab/multiarch:latest-amd64
 Process started.
 Running on linux/amd64
 Process completed.
 Welcome to the Multi-Arch World
 ```
+```
+# docker push quay.io/pparab/multiarch:latest-amd64
+The push refers to repository [quay.io/pparab/multiarch]
+c949350c55fb: Pushed 
+b7a969d4a2b0: Pushed 
+d23fb9b0328e: Pushed 
+5f115893110b: Pushed 
+63efcc29fed2: Pushed 
+df3fc1b60d5e: Pushed 
+c94b7f95102e: Pushed 
+0c2da33aa520: Pushed 
+964529c819bb: Pushed 
+2f98f42985b1: Pushed 
+332b199f36eb: Pushed 
+latest-amd64: digest: sha256:5a0d51900cc0724dee8a55271f879c493f9577e9702d05fe2620a8e4f9429f21 size: 2625
+```
 
 #### `arm64` Platform
 ```
-% podman pull quay.io/pparab/multiarch
-Trying to pull quay.io/pparab/multiarch:latest...
-Getting image source signatures
-Copying blob sha256:1e3d9b7d145208fa8fa3ee1c9612d0adaac7255f1bbc9ddea7e461e0b317805c
-Copying blob sha256:0b41f743fd4d78cb50ba86dd3b951b51458744109e1f5063a76bc5a792c3d8e7
-Copying blob sha256:fe5ca62666f04366c8e7f605aa82997d71320183e99962fa76b3209fdfbb8b58
-Copying blob sha256:b02a7525f878e61fc1ef8a7405a2cc17f866e8de222c1c98fd6681aff6e509db
-Copying blob sha256:fcb6f6d2c9986d9cd6a2ea3cc2936e5fc613e09f1af9042329011e43057f3265
-Copying blob sha256:e8c73c638ae9ec5ad70c49df7e484040d889cca6b4a9af056579c3d058ea93f0
-Copying blob sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f
-Copying blob sha256:7c881f9ab25e0d86562a123b5fb56aebf8aa0ddd7d48ef602faf8d1e7cf43d8c
-Copying blob sha256:5627a970d25e752d971a501ec7e35d0d6fdcd4a3ce9e958715a686853024794a
-Copying blob sha256:01c7b1ea6868e12640fd54a1ba330b0ef7df6aac74e5fc23b0b44d1d00875068
-Copying config sha256:74ebde7279b90e961430e029546ea193c3d103dc4518857fb838b314c0e2ad1b
-Writing manifest to image destination
-Storing signatures
-74ebde7279b90e961430e029546ea193c3d103dc4518857fb838b314c0e2ad1b
+# docker build -t quay.io/pparab/multiarch:latest-arm64 .
 ```
 ```
-% podman inspect quay.io/pparab/multiarch |  grep Arch
+# docker inspect quay.io/pparab/multiarch:latest-arm64 |  grep Arch
           "Architecture": "arm64",
 ```
 ```
-% podman run -t quay.io/pparab/multiarch
+# docker run -t quay.io/pparab/multiarch:latest-arm64
 Process started.
 Running on linux/arm64
 Process completed.
 Welcome to the Multi-Arch World
 ```
+```
+# docker push quay.io/pparab/multiarch:latest-arm64
+The push refers to repository [quay.io/pparab/multiarch]
+46adacf87156: Pushed 
+6727183bd2f0: Pushed 
+4bac1bb950e8: Pushed 
+2f280cf93248: Pushed 
+73e8e757ffcf: Pushed 
+807f2bdead03: Pushed 
+00447871bd67: Pushed 
+4aad4c4d3309: Pushed 
+611bfb08f71c: Pushed 
+0008bb42e2e6: Pushed 
+b89248fb99be: Pushed 
+latest-arm64: digest: sha256:fda2f5aa4afe1645d25bc487a790e141e85158e5d58b2e18b65b57467922faf7 size: 2623
+```
 
 #### `ppc64le` Platform
 ```
-# docker pull quay.io/pparab/multiarch
-Using default tag: latest
-latest: Pulling from pparab/multiarch
-bf8a04663b01: Pull complete 
-fe5ca62666f0: Pull complete 
-b02a7525f878: Pull complete 
-fcb6f6d2c998: Pull complete 
-e8c73c638ae9: Pull complete 
-1e3d9b7d1452: Pull complete 
-4aa0ea1413d3: Pull complete 
-7c881f9ab25e: Pull complete 
-5627a970d25e: Pull complete 
-c5f9bfc1f3ba: Pull complete 
-Digest: sha256:b7b477815dd7219aa216ed30595471029f06f82e98d59e87e5bcef89b3eb50d1
-Status: Downloaded newer image for quay.io/pparab/multiarch:latest
+# docker build -t quay.io/pparab/multiarch:latest-ppc64le .
 ```
 ```
-quay.io/pparab/multiarch:latest
-# docker inspect quay.io/pparab/multiarch |  grep Arch
+# docker inspect quay.io/pparab/multiarch:latest-ppc64le |  grep Arch
         "Architecture": "ppc64le",
 ```
 ```
-# docker run -t quay.io/pparab/multiarch
+# docker run -t quay.io/pparab/multiarch:latest-ppc64le
 Process started.
 Running on linux/ppc64le
 Process completed.
 Welcome to the Multi-Arch World
+```
+```
+# docker push quay.io/pparab/multiarch:latest-ppc64le
+The push refers to repository [quay.io/pparab/multiarch]
+6074a711fea8: Pushed 
+54146204a4c3: Pushed 
+f120bb2df836: Pushed 
+c69e403eb8ce: Pushed 
+ede11bda2308: Pushed 
+9ff37309962c: Pushed 
+f14dbdd36186: Pushed 
+b84b2150c255: Pushed 
+c90391dcee86: Pushed 
+61587a363581: Pushed 
+0023d86a8fb0: Pushed 
+latest-ppc64le: digest: sha256:8901a52a6e0321b5d9a8f0f21b6cbd2c59097ef0c9aec9b8fc939e130e5fc872 size: 2624
 ```
