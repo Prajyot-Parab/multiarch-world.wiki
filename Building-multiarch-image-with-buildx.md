@@ -38,6 +38,8 @@ docker buildx inspect --bootstrap
 ## Using the QEMU emulation support in the kernel
 QEMU emulation support via Buildx enables the building and running of Docker images for different architectures on a local machine that doesn't natively support those architectures. By integrating with QEMU, Buildx can emulate the target architecture during the build process. This allows for the creation of multi-architecture Docker images, which can be tested locally using QEMU's emulation capabilities.
 
+![emulation](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-emulation.png)
+
 #### Dockerfile
 ```
 # Dockerfile
@@ -74,6 +76,8 @@ docker buildx build --platform linux/amd64,linux/arm64,linux/ppc64le --push -t q
 
 ## Using a stage in Dockerfile to cross-compile to different architectures
 Buildx supports cross-compilation, allowing you to build Docker images for different target architectures from a single build command.
+
+![cross compilation](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-cc.png)
 
 #### Preparing Dockerfile
 In order to add cross-compilation to our Dockerfile, we will use [multi-stage builds](https://docs.docker.com/develop/develop-images/multistage-build/). The most common pattern to use in multi-stage builds is to define a build stage(s) where we prepare our build artifacts and a runtime stage that we export as a final image. We will use the same method here with an extra condition that we want our build stage to always run binaries for our native architecture and our runtime stage to contain binaries for the target architecture.
