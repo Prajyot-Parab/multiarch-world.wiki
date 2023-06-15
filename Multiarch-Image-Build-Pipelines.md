@@ -2,6 +2,9 @@
 - Sample Project with all the resources referenced in this tutorial
   - [Multiarch Sample Project](https://github.com/ppc64le-cloud/multiarch.git)
 - [Building multiarch image with buildx](https://github.com/Prajyot-Parab/multiarch-world/wiki/Building-multiarch-image-with-buildx)
+  - Different methods of building with buildx
+    - [Using the QEMU emulation support in the kernel](https://github.com/Prajyot-Parab/multiarch-world/wiki/Using-the-QEMU-emulation-support-in-the-kernel)
+    - [Using a stage in Dockerfile to cross-compile to different architectures](https://github.com/Prajyot-Parab/multiarch-world/wiki/Using-a-stage-in-Dockerfile-to-cross-compile-to-different-architectures)
 - Automate the multiarch image builds
   - [Automate multiarch image build with GitHub Actions](https://github.com/Prajyot-Parab/multiarch-world/wiki/Automate-multiarch-image-build-with-GitHub-Actions)
   - [Automate multiarch image build with Travis CI](https://github.com/Prajyot-Parab/multiarch-world/wiki/Automate-multiarch-image-build-with-Travis-CI)
