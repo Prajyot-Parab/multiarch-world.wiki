@@ -19,6 +19,37 @@ QEMU static binaries can be used with Docker's Buildx integration to enable emul
 ```
 docker run --rm --privileged tonistiigi/binfmt:latest --install all
 ```
+```
+Unable to find image 'tonistiigi/binfmt:latest' locally
+latest: Pulling from tonistiigi/binfmt
+8d4d64c318a5: Pull complete 
+e9c608ddc3cb: Pull complete 
+Digest: sha256:66e11bea77a5ea9d6f0fe79b57cd2b189b5d15b93a2bdb925be22949232e4e55
+Status: Downloaded newer image for tonistiigi/binfmt:latest
+{
+  "supported": [
+    "linux/amd64",
+    "linux/arm64",
+    "linux/riscv64",
+    "linux/ppc64le",
+    "linux/s390x",
+    "linux/386",
+    "linux/mips64le",
+    "linux/mips64",
+    "linux/arm/v7",
+    "linux/arm/v6"
+  ],
+  "emulators": [
+    "qemu-aarch64",
+    "qemu-arm",
+    "qemu-mips64",
+    "qemu-mips64el",
+    "qemu-ppc64le",
+    "qemu-riscv64",
+    "qemu-s390x"
+  ]
+}
+```
 
 ### Create Buildx builder
 Create a new instance of isolated builder. For more details, refer to [working-with-builder-instances](https://github.com/docker/buildx#working-with-builder-instances)
@@ -30,113 +61,19 @@ docker buildx create --use --name=multiarch
 ```
 docker buildx inspect --bootstrap
 ```
-
-## Different methods of building
-- [Using the QEMU emulation support in the kernel](https://github.com/Prajyot-Parab/multiarch-world/wiki/Building-multiarch-image-with-buildx#using-the-qemu-emulation-support-in-the-kernel)
-- [Using a stage in Dockerfile to cross-compile to different architectures](https://github.com/Prajyot-Parab/multiarch-world/wiki/Building-multiarch-image-with-buildx#using-a-stage-in-dockerfile-to-cross-compile-to-different-architectures)
-
-## Using the QEMU emulation support in the kernel
-QEMU emulation support via Buildx enables the building and running of Docker images for different architectures on a local machine that doesn't natively support those architectures. By integrating with QEMU, Buildx can emulate the target architecture during the build process. This allows for the creation of multi-architecture Docker images, which can be tested locally using QEMU's emulation capabilities.
-
-![emulation](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-emulation.png)
-
-#### Dockerfile
 ```
-# Dockerfile
+[+] Building 2.6s (1/1) FINISHED                                                                                                                                                                                                                             
+ => [internal] booting buildkit                                                                                                                                                                                                                         2.6s
+ => => pulling image moby/buildkit:buildx-stable-1                                                                                                                                                                                                      1.0s
+ => => creating container buildx_buildkit_multiarch0                                                                                                                                                                                                    1.6s
+Name:          multiarch
+Driver:        docker-container
+Last Activity: 2023-06-15 08:37:04 +0000 UTC
 
-# Use the official golang base image
-FROM golang:latest AS build
-
-# Set the working directory inside the container
-WORKDIR /app
-
-# Copy the Go Modules manifests
-COPY go.mod go.mod
-COPY go.sum go.sum
-
-# Copy the source code into the container
-COPY main.go main.go
-
-# Build the Go application
-RUN CGO_ENABLED=0 go build -o multiarch-app .
-
-# Set the command to run the executable
-CMD ["/app/multiarch-app"]
+Nodes:
+Name:      multiarch0
+Endpoint:  unix:///var/run/docker.sock
+Status:    running
+Buildkit:  v0.11.6
+Platforms: linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/arm64, linux/riscv64, linux/ppc64le, linux/s390x, linux/386, linux/mips64le, linux/mips64, linux/arm/v7, linux/arm/v6
 ```
-
-#### Build multiarch image
-This command instructs buildx to build a Docker image for multiple platforms, including `AMD64`, `ARM64`, and `PPC64LE`. Once built, the image will be pushed to the specified container image registry with the specified tag.
-```
-docker buildx build --platform linux/amd64,linux/arm64,linux/ppc64le --push -t quay.io/pparab/multiarch.
-```
-
-#### Verify multiarch image
-
-![multiarch](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-2.png)
-
-## Using a stage in Dockerfile to cross-compile to different architectures
-Buildx supports cross-compilation, allowing you to build Docker images for different target architectures from a single build command.
-
-![cross compilation](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-cc.png)
-
-#### Preparing Dockerfile
-In order to add cross-compilation to our Dockerfile, we will use [multi-stage builds](https://docs.docker.com/develop/develop-images/multistage-build/). The most common pattern to use in multi-stage builds is to define a build stage(s) where we prepare our build artifacts and a runtime stage that we export as a final image. We will use the same method here with an extra condition that we want our build stage to always run binaries for our native architecture and our runtime stage to contain binaries for the target architecture.
-
-- Update build stage instruction to use `FROM --platform=${BUILDPLATFORM} golang:latest AS build`, the `BUILDPLATFORM` will always match to the native platform building the image. For more details, refer to [automatic-platform-args-in-the-global-scope](https://docs.docker.com/engine/reference/builder/?_gl=1*n5ufyg*_ga*ODgwODI0NjQxLjE2NjA5MzM2OTQ.*_ga_XJWPQMJYHQ*MTY4NjgxNDk3OS41Ni4xLjE2ODY4MTQ5ODEuNTguMC4w#automatic-platform-args-in-the-global-scope)
-- Update the instructions to build the application binary, leverage Go cross-compilation capabilities. `TARGETOS` and `TARGETARCH` are derived from `TARGETPLATFORM` which is set through the `--platform` flag of docker buildx command.
-```
-ARG TARGETOS
-ARG TARGETARCH
-# Build the Go application
-RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -o multiarch-app .
-```
-- Add runtime stage instruction that we will export as a result of our build.
-```
-# Final stage to create a lightweight production image
-FROM gcr.io/distroless/static:nonroot
-# Copy the binary from the build stage into the final image
-COPY --from=build /app/multiarch-app /multiarch-app
-# Set the command to run the executable
-CMD ["/multiarch-app"]
-```
-
-#### Dockerfile
-```
-# Dockerfile
-
-# Use the official golang base image
-FROM --platform=${BUILDPLATFORM} golang:latest AS build
-
-# Set the working directory inside the container
-WORKDIR /app
-
-# Copy the Go Modules manifests
-COPY go.mod go.mod
-COPY go.sum go.sum
-
-# Copy the source code into the container
-COPY main.go main.go
-
-ARG TARGETOS
-ARG TARGETARCH
-# Build the Go application
-RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -o multiarch-app .
-
-# Final stage to create a lightweight production image
-FROM gcr.io/distroless/static:nonroot
-# Copy the binary from the build stage into the final image
-COPY --from=build /app/multiarch-app /multiarch-app
-
-# Set the command to run the executable
-CMD ["/multiarch-app"]
-```
-
-#### Build multiarch image
-This command instructs buildx to build a Docker image for multiple platforms, including `AMD64`, `ARM64`, and `PPC64LE`. Once built, the image will be pushed to the specified container image registry with the specified tag.
-```
-docker buildx build --platform linux/amd64,linux/arm64,linux/ppc64le --push -t quay.io/pparab/multiarch .
-```
-
-#### Verify multiarch image
-
-![multiarch](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-2.png)
