@@ -13,6 +13,8 @@
 - Automate the multiarch image builds
   - [Automate multiarch image build with GitHub Actions](https://github.com/Prajyot-Parab/multiarch-world/wiki/Automate-multiarch-image-build-with-GitHub-Actions)
   - [Automate multiarch image build with Travis CI](https://github.com/Prajyot-Parab/multiarch-world/wiki/Automate-multiarch-image-build-with-Travis-CI)
+    - [Cross-Compilation Build Workflow](https://github.com/Prajyot-Parab/multiarch-world/wiki/Automate-multiarch-image-build-with-Travis-CI#cross-compilation-approach)
+    - [Native Build Workflow](https://github.com/Prajyot-Parab/multiarch-world/wiki/Automate-multiarch-image-build-with-Travis-CI#native-approach)
 
 
 # References
