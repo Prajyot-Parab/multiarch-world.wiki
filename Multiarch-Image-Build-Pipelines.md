@@ -5,7 +5,7 @@
   - [Native Build Pipeline](https://github.com/Prajyot-Parab/multiarch-world/wiki/Different-types-of-Build-Pipelines#native-build-pipeline)
   - [Emulation Build Pipeline](https://github.com/Prajyot-Parab/multiarch-world/wiki/Different-types-of-Build-Pipelines#emulation-build-pipeline)
   - [Cross Compilation Build Pipeline](https://github.com/Prajyot-Parab/multiarch-world/wiki/Different-types-of-Build-Pipelines#cross-compilation-build-pipeline)
-- [Traditional way to building multiarch image](https://github.com/Prajyot-Parab/multiarch-world/wiki/Traditional-way-to-build-multiarch-image)
+- [Traditional way of building multiarch image](https://github.com/Prajyot-Parab/multiarch-world/wiki/Traditional-way-to-build-multiarch-image)
 - [Building multiarch image with buildx](https://github.com/Prajyot-Parab/multiarch-world/wiki/Building-multiarch-image-with-buildx)
   - Different methods of building with buildx
     - [Using the QEMU emulation support in the kernel](https://github.com/Prajyot-Parab/multiarch-world/wiki/Using-the-QEMU-emulation-support-in-the-kernel)
