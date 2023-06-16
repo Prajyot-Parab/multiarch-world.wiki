@@ -1,4 +1,4 @@
-# Traditional way of build multiarch image
+# Traditional way of building multiarch image
 
 ### Prerequisites
 
