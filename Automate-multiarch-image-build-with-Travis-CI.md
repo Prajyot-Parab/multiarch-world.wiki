@@ -50,7 +50,7 @@ jobs:
 ```
 For more details about Travis CI, refer to [customizing-the-build](https://docs.travis-ci.com/user/customizing-the-build)
 
-### Run Travis CI workflow
+#### Run Travis CI workflow
 The Travis CI workflow is configured to trigger a run on each push commit in repository or you can manually trigger it from **More options > Trigger build > Trigger custom build**.
 
 ![Run Travis CI workflow](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-10.png)
@@ -119,7 +119,7 @@ jobs:
 ```
 For more details about Travis CI, refer to [customizing-the-build](https://docs.travis-ci.com/user/customizing-the-build)
 
-### Run Travis CI workflow
+#### Run Travis CI workflow
 The Travis CI workflow is configured to trigger a run on each push commit in repository or you can manually trigger it from **More options > Trigger build > Trigger custom build**.
 
 ![Run Travis CI workflow](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-14.png)
