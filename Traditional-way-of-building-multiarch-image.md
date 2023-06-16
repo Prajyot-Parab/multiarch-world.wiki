@@ -7,7 +7,7 @@ The following are the prerequisites for this tutorial:
 - Docker engine 20.10 or newer.
 - Valid login credentials are required to access your image registry. In this tutorial we refer to Quay.io.
 
-#### Dockerfile
+### Dockerfile
 ```
 # Dockerfile
 
