@@ -18,7 +18,7 @@
 ![Add Travis Repository Environment Variables](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-8.png)
 
 ###  Set Travis CI workflow
-#### .travis.yml
+#### Cross-Compilation Approach
 Create this file in your GitHub repository `.travis.yml`
 ```
 os: linux
@@ -62,6 +62,72 @@ The Travis CI workflow is configured to trigger a run on each push commit in rep
 ![Run GitHub actions workflow](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-1.png)
 ---
 ![Run GitHub actions workflow](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-2.png)
+
+#### Native Approach
+Create this file in your GitHub repository `.travis.yml`
+```
+os: linux
+dist: focal
+language: shell
+
+branches:
+  only:
+    - main
+
+jobs:
+  include:
+    - stage: Build specific target architecture images
+    - name: Build Multi-Arch Image on amd64
+      arch: amd64
+      services:
+        - docker
+      script:
+        - docker login -u "$REGISTRY_USERNAME" --password "$REGISTRY_PASSWORD" $REGISTRY
+        - docker build -t $REGISTRY/$REPO_NAME/$IMAGE_NAME:latest-amd64 .
+        - docker push $REGISTRY/$REPO_NAME/$IMAGE_NAME:latest-amd64
+
+    - name: Build Multi-Arch Image on arm64
+      arch: arm64
+      services:
+        - docker
+      script:
+        - docker login -u "$REGISTRY_USERNAME" --password "$REGISTRY_PASSWORD" $REGISTRY
+        - docker build -t $REGISTRY/$REPO_NAME/$IMAGE_NAME:latest-arm64 .
+        - docker push $REGISTRY/$REPO_NAME/$IMAGE_NAME:latest-arm64
+
+    - name: Build Multi-Arch Image on ppc64le
+      arch: ppc64le
+      services:
+        - docker
+      script:
+        - docker login -u "$REGISTRY_USERNAME" --password "$REGISTRY_PASSWORD" $REGISTRY
+        - docker build -t $REGISTRY/$REPO_NAME/$IMAGE_NAME:latest-ppc64le .
+        - docker push $REGISTRY/$REPO_NAME/$IMAGE_NAME:latest-ppc64le
+
+    - stage: Create and Push Image Manifest
+      services:
+        - docker
+      script:
+        - docker login -u "$REGISTRY_USERNAME" --password "$REGISTRY_PASSWORD" $REGISTRY
+        - docker manifest create --amend $REGISTRY/$REPO_NAME/$IMAGE_NAME:latest $REGISTRY/$REPO_NAME/$IMAGE_NAME:latest-amd64 $REGISTRY/$REPO_NAME/$IMAGE_NAME:latest-arm64 $REGISTRY/$REPO_NAME/$IMAGE_NAME:latest-ppc64le
+        - docker manifest push $REGISTRY/$REPO_NAME/$IMAGE_NAME:latest
+```
+For more details about Travis CI, refer to [customizing-the-build](https://docs.travis-ci.com/user/customizing-the-build)
+
+### Run Travis CI workflow
+The Travis CI workflow is configured to trigger a run on each push commit in repository or you can manually trigger it from **More options > Trigger build > Trigger custom build**.
+
+![Run Travis CI workflow](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-14.png)
+
+#### Check workflow logs
+
+![Run GitHub actions workflow](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-13.png)
+
+#### Check Image manifest in container image registry
+
+![Run GitHub actions workflow](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-1.png)
+---
+![Run GitHub actions workflow](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-12.png)
 
 ### Verify multiarch container image
 #### `amd64` Platform
