@@ -13,7 +13,7 @@
 
 2. Add container image registry variables
    - To add the environment variables, go to the your GitHub repository in Travis UI and navigate to **More options > Settings > Environment Variables > Toggle (Display value in build log) button to ON > Add** to add environment variable.
-   - **REGISTRY**, **REPO_NAME** and **IMAGE_NAME** variables combined together form the path of the image built. eg. `quay.io/multiarch/multiarch-world`
+   - **REGISTRY**, **REPO_NAME** and **IMAGE_NAME** variables combined together form the path of the image built. eg. `quay.io/pparab/multiarch`
 
 ![Add Travis Repository Environment Variables](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-8.png)
 
