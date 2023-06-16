@@ -196,3 +196,54 @@ Created manifest list quay.io/pparab/multiarch:latest
 # docker manifest push quay.io/pparab/multiarch:latest
 sha256:9151747d15064b8a03bdea6ad02424efb61cd44060a044a90d12cdc2fe1e8f44
 ```
+
+![manifest](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-12.png)
+
+### Verify manifest on target platforms
+#### `amd64` Platform
+```
+# docker pull quay.io/pparab/multiarch                                                                                      
+```
+```
+# docker inspect quay.io/pparab/multiarch |  grep Arch
+          "Architecture": "amd64",
+```
+```
+# docker run -t quay.io/pparab/multiarch
+Process started.
+Running on linux/amd64
+Process completed.
+Welcome to the Multi-Arch World
+```
+
+#### `arm64` Platform
+```
+# docker pull quay.io/pparab/multiarch
+```
+```
+# docker inspect quay.io/pparab/multiarch |  grep Arch
+          "Architecture": "arm64",
+```
+```
+# docker run -t quay.io/pparab/multiarch
+Process started.
+Running on linux/arm64
+Process completed.
+Welcome to the Multi-Arch World
+```
+
+#### `ppc64le` Platform
+```
+# docker pull quay.io/pparab/multiarch
+```
+```
+# docker inspect quay.io/pparab/multiarch |  grep Arch
+        "Architecture": "ppc64le",
+```
+```
+# docker run -t quay.io/pparab/multiarch
+Process started.
+Running on linux/ppc64le
+Process completed.
+Welcome to the Multi-Arch World
+```
