@@ -9,7 +9,7 @@
 
 2. Set container image registry variables
    - To add the repository variables, go to the GitHub repository and navigate to **Settings > Secrets and variables > Actions > Variables > New repository variable** to add repository variables.
-   - **REGISTRY**, **REPO_NAME** and **IMAGE_NAME** variables combined together form the path of the image built. eg. `quay.io/multiarch/multiarch-world`
+   - **REGISTRY**, **REPO_NAME** and **IMAGE_NAME** variables combined together form the path of the image built. eg. `quay.io/pparab/multiarch`
 
 ![Set container image registry variables](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-4.png)
 
