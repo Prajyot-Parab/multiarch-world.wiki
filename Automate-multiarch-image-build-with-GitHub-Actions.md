@@ -17,6 +17,7 @@
 
 ### Cross-Compilation Approach
 ####  Set GitHub Actions workflow
+Download other resources from [here](https://github.com/ppc64le-cloud/multiarch/tree/main/cross-complilation).
 
 Create this file in your GitHub repository under path `.github/workflows/build.yaml`
 ```
@@ -85,6 +86,7 @@ The GitHub Actions workflow is configured to trigger a run on each push commit i
 ![Set container image registry secrets](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-23.png)
 
 ####  Set GitHub Actions workflow
+Download other resources from [here](https://github.com/ppc64le-cloud/multiarch/tree/main/native).
 
 Create this file in your GitHub repository under path `.github/workflows/build.yaml`
 ```
