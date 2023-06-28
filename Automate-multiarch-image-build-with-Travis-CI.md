@@ -21,7 +21,7 @@
 
 ###  Cross-Compilation Approach
 #### Set Travis CI workflow
-Download other resources from [here](https://github.ibm.com/Prajyot-Parab2/multiarch/tree/main/cross-complilation).
+Download other resources from [here](https://github.com/ppc64le-cloud/multiarch/tree/main/cross-complilation).
 
 Create this file in your GitHub repository `.travis.yml`
 ```
@@ -71,7 +71,7 @@ The Travis CI workflow is configured to trigger a run on each push commit in rep
 
 ### Native Approach
 #### Set Travis CI workflow
-Download other resources from [here](https://github.ibm.com/Prajyot-Parab2/multiarch/tree/main/native).
+Download other resources from [here](https://github.com/ppc64le-cloud/multiarch/tree/main/native).
 
 Create this file in your GitHub repository `.travis.yml`
 ```
