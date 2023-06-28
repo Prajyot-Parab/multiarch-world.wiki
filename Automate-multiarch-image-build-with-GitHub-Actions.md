@@ -13,6 +13,8 @@
 
 ![Set container image registry variables](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-4.png)
 
+---
+
 ### Cross-Compilation Approach
 ####  Set GitHub Actions workflow
 
@@ -55,7 +57,7 @@ jobs:
 ```
 For more details about Github Actions, refer to [learn-github-actions](https://docs.github.com/en/actions/learn-github-actions)
 
-### Run GitHub actions workflow
+#### Run GitHub actions workflow
 The GitHub Actions workflow is configured to trigger a run on each push commit in repository or you can manually trigger it from **Actions > Build Multi-Arch Image > Run workflow > Select Branch > Run workflow**.
 
 ![Run GitHub actions workflow](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-25.png)
@@ -70,15 +72,18 @@ The GitHub Actions workflow is configured to trigger a run on each push commit i
 ---
 ![Check Image manifest in container image registry](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-27.png)
 
-### Native Approach
+---
 
-Set Runner secrets for **Native Builds** Only
+### Native Approach
+1. Ensure Docker is installed and running on Native machines.
+2. Set Runner secrets for **Native Builds** Only
    - To add the repository secrets, go to the GitHub repository and navigate to **Settings > Secrets and variables > Actions > Secrets > New repository secret** to add repository secrets.
    - **RUNNER_PPC64LE_SSH_KEY**, **RUNNER_PPC64LE_SSH_HOST**, **RUNNER_ARM64_SSH_KEY** and **RUNNER_ARM64_SSH_HOST** secrets contain data for accessing your native machines from the GitHub Actions workflow using buildx builder capabilities.
    - **RUNNER_PPC64LE_SSH_KEY** and **RUNNER_ARM64_SSH_KEY** - Stores SSH Private Key data to access machines.
    - **RUNNER_PPC64LE_SSH_HOST** and **RUNNER_ARM64_SSH_HOST** - Stores Host IP/Name data to connect with machine.
 
 ![Set container image registry secrets](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-23.png)
+
 ####  Set GitHub Actions workflow
 
 Create this file in your GitHub repository under path `.github/workflows/build.yaml`
@@ -149,7 +154,7 @@ jobs:
 ```
 For more details about Github Actions, refer to [learn-github-actions](https://docs.github.com/en/actions/learn-github-actions)
 
-### Run GitHub actions workflow
+#### Run GitHub actions workflow
 The GitHub Actions workflow is configured to trigger a run on each push commit in repository or you can manually trigger it from **Actions > Build Multi-Arch Image > Run workflow > Select Branch > Run workflow**.
 
 ![Run GitHub actions workflow](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-21.png)
@@ -163,6 +168,8 @@ The GitHub Actions workflow is configured to trigger a run on each push commit i
 ![Check Image manifest in container image registry](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-1.png)
 ---
 ![Check Image manifest in container image registry](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-27.png)
+
+---
 
 ### Verify multiarch container image
 #### `amd64` Platform
