@@ -13,21 +13,32 @@
 
 ![Set container image registry variables](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-4.png)
 
-###  Set GitHub Actions workflow
-#### build.yaml
+3. Set Runner secrets for **Native Builds** Only
+   - To add the repository secrets, go to the GitHub repository and navigate to **Settings > Secrets and variables > Actions > Secrets > New repository secret** to add repository secrets.
+   - **RUNNER_PPC64LE_SSH_KEY**, **RUNNER_PPC64LE_SSH_HOST**, **RUNNER_ARM64_SSH_KEY** and **RUNNER_ARM64_SSH_HOST** secrets contain data for accessing your native machines from the GitHub Actions workflow using buildx builder capabilities.
+   - **RUNNER_PPC64LE_SSH_KEY** and **RUNNER_ARM64_SSH_KEY** - Stores SSH Private Key data to access machines.
+   - **RUNNER_PPC64LE_SSH_HOST** and **RUNNER_ARM64_SSH_HOST** - Stores Host IP/Name data to connect with machine.
+
+![Set container image registry secrets](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-3.png)
+
+### Cross-Compilation Approach
+####  Set GitHub Actions workflow
+
 Create this file in your GitHub repository under path `.github/workflows/build.yaml`
 ```
-name: Build Multi-Arch Image
+name: Build Multi-Arch Image via Cross-Compilation
 
 on: [push, workflow_dispatch]
 
 jobs:
   build:
-    name: Build Multi-Arch Image
+    name: Build Multi-Arch image via Cross-Compilation
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v2
+        with:
+          path: 'cross-compilation'
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v2
@@ -39,12 +50,99 @@ jobs:
         uses: docker/login-action@v2
         with:
           username: ${{ secrets.REGISTRY_USERNAME }}
-          password: ${{ secrets.REGISTRY_TOKEN }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
           registry: ${{ vars.REGISTRY }}
 
       - name: Build and Push Image
         uses: docker/build-push-action@v3
         with:
+          context: cross-compilation
+          tags: ${{ vars.REGISTRY }}/${{ vars.REPO_NAME }}/${{ vars.IMAGE_NAME }}:latest
+          platforms: linux/amd64,linux/arm64,linux/ppc64le
+          push: true
+```
+For more details about Github Actions, refer to [learn-github-actions](https://docs.github.com/en/actions/learn-github-actions)
+
+### Run GitHub actions workflow
+The GitHub Actions workflow is configured to trigger a run on each push commit in repository or you can manually trigger it from **Actions > Build Multi-Arch Image > Run workflow > Select Branch > Run workflow**.
+
+![Run GitHub actions workflow](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-6.png)
+
+#### Check workflow logs
+
+![Run GitHub actions workflow](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-7.png)
+
+#### Check Image manifest in container image registry
+
+![Run GitHub actions workflow](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-1.png)
+---
+![Run GitHub actions workflow](https://github.com/ppc64le-cloud/multiarch/blob/main/assets/src-2.png)
+
+### Native Approach
+####  Set GitHub Actions workflow
+
+Create this file in your GitHub repository under path `.github/workflows/build.yaml`
+```
+name: Build Multi-Arch Image via Native
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    name: Build Multi-Arch image via Native
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Install SSH key (ppc64le)
+        uses: shimataro/ssh-key-action@v2
+        with:
+          key: ${{ secrets.RUNNER_PPC64LE_SSH_KEY }}
+          name: id_rsa_ppc64le
+          known_hosts: unnecessary
+          config: |
+            Host runner-ppc64le
+              HostName ${{ secrets.RUNNER_PPC64LE_SSH_HOST }}
+              User root
+              IdentityFile ~/.ssh/id_rsa_ppc64le
+              StrictHostKeyChecking no
+
+      - name: Install SSH key (arm64)
+        uses: shimataro/ssh-key-action@v2
+        with:
+          key: ${{ secrets.RUNNER_ARM64_SSH_KEY }}
+          name: id_rsa_arm64
+          known_hosts: unnecessary
+          config: |
+            Host runner-arm64
+              HostName ${{ secrets.RUNNER_ARM64_SSH_HOST }}
+              User root
+              IdentityFile ~/.ssh/id_rsa_arm64
+              StrictHostKeyChecking no
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+        with:
+          version: v0.11.0
+          platforms: linux/amd64
+          append: |
+            - endpoint: ssh://runner-ppc64le
+              platforms: linux/ppc64le
+            - endpoint: ssh://runner-arm64
+              platforms: linux/arm64
+
+      - name: Login to container registry
+        uses: docker/login-action@v2
+        with:
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+          registry: ${{ vars.REGISTRY }}
+
+      - name: Build and Push Image
+        uses: docker/build-push-action@v4
+        with:
+          context: ./native/
           tags: ${{ vars.REGISTRY }}/${{ vars.REPO_NAME }}/${{ vars.IMAGE_NAME }}:latest
           platforms: linux/amd64,linux/arm64,linux/ppc64le
           push: true
