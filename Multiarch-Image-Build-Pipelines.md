@@ -12,6 +12,8 @@
     - [Using a stage in Dockerfile to cross-compile to different architectures](https://github.com/Prajyot-Parab/multiarch-world/wiki/Using-a-stage-in-Dockerfile-to-cross-compile-to-different-architectures)
 - Automate the multiarch image builds
   - [Automate multiarch image build with GitHub Actions](https://github.com/Prajyot-Parab/multiarch-world/wiki/Automate-multiarch-image-build-with-GitHub-Actions)
+    - [Cross-Compilation Build Workflow](https://github.com/Prajyot-Parab/multiarch-world/wiki/Automate-multiarch-image-build-with-GitHub-Actions#cross-compilation-approach)
+    - [Native Build Workflow](https://github.com/Prajyot-Parab/multiarch-world/wiki/Automate-multiarch-image-build-with-GitHub-Actions#native-approach)
   - [Automate multiarch image build with Travis CI](https://github.com/Prajyot-Parab/multiarch-world/wiki/Automate-multiarch-image-build-with-Travis-CI)
     - [Cross-Compilation Build Workflow](https://github.com/Prajyot-Parab/multiarch-world/wiki/Automate-multiarch-image-build-with-Travis-CI#cross-compilation-approach)
     - [Native Build Workflow](https://github.com/Prajyot-Parab/multiarch-world/wiki/Automate-multiarch-image-build-with-Travis-CI#native-approach)
